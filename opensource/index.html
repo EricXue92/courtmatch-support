@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Ccircle cx=%2724%27 cy=%2724%27 r=%2722%27 fill=%27%23dff35f%27/%3E%3Cpath d=%27M6 14c9 5 9 15 0 20M42 14c-9 5-9 15 0 20%27 fill=%27none%27 stroke=%27%2312a06b%27 stroke-width=%272.6%27 stroke-linecap=%27round%27/%3E%3C/svg%3E"
+    />
+    <title>CourtMatch 開源致謝 · Open Source</title>
+    <meta
+      name="description"
+      content="CourtMatch「AI 視覺分析」功能所使用的開源項目致謝與版權說明(繁體中文／简体中文／English)。"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --grad-top: #33c56e;
+        --grad-bottom: #0e9a5b;
+        --green: #12a06b;
+        --green-ink: #0b7d4f;
+        --mint-bg: #f3f8f5;
+        --mint-card: #eaf6ef;
+        --mint-border: #d7ebe0;
+        --ink: #1b2620;
+        --ink-2: #3f4d47;
+        --ink-3: #8a988f;
+        --line: #e7f0ea;
+        --white: #fff;
+        --radius: 18px;
+        --font:
+          -apple-system, BlinkMacSystemFont, "PingFang TC", "PingFang SC",
+          "Helvetica Neue", "Microsoft JhengHei", sans-serif;
+        --font-display: "SF Pro Display", var(--font);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family: var(--font);
+        color: var(--ink);
+        background: var(--mint-bg);
+        line-height: 1.75;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      a {
+        color: var(--green-ink);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      :focus-visible {
+        outline: 3px solid #0e9a5b;
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+      strong {
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      /* ---------- LANGUAGE SWAP(與 support / privacy 頁同一機制) ---------- */
+      .swap,
+      .swap-i,
+      .swap-ib {
+        display: none;
+      }
+      html[lang="zh-Hant"] .swap[data-lang="zh-Hant"],
+      html[lang="zh-Hans"] .swap[data-lang="zh-Hans"],
+      html[lang="en"] .swap[data-lang="en"] {
+        display: block;
+      }
+      html[lang="zh-Hant"] .swap-i[data-lang="zh-Hant"],
+      html[lang="zh-Hans"] .swap-i[data-lang="zh-Hans"],
+      html[lang="en"] .swap-i[data-lang="en"] {
+        display: inline;
+      }
+      html[lang="zh-Hant"] .swap-ib[data-lang="zh-Hant"],
+      html[lang="zh-Hans"] .swap-ib[data-lang="zh-Hans"],
+      html[lang="en"] .swap-ib[data-lang="en"] {
+        display: inline-block;
+      }
+
+      /* ---------- HERO ---------- */
+      .hero {
+        position: relative;
+        background: linear-gradient(
+          160deg,
+          var(--grad-top),
+          var(--grad-bottom)
+        );
+        color: #fff;
+        padding: 44px 22px 74px;
+        border-radius: 0 0 34px 34px;
+        overflow: hidden;
+        isolation: isolate;
+      }
+      .hero__court {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        opacity: 0.11;
+        pointer-events: none;
+      }
+      .hero__inner {
+        max-width: 720px;
+        margin: 0 auto;
+      }
+      .brandline {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        flex-wrap: wrap;
+      }
+      .ball {
+        width: 32px;
+        height: 32px;
+        flex: none;
+        filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.18));
+      }
+      .wordmark {
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: clamp(1.5rem, 5vw, 1.9rem);
+        letter-spacing: -0.03em;
+        line-height: 1;
+        margin: 0;
+      }
+      .chip {
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        padding: 4px 11px;
+        border-radius: 999px;
+      }
+      .h-title {
+        font-size: clamp(1.7rem, 6vw, 2.2rem);
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        margin: 22px 0 8px;
+      }
+      .updated {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 0.92rem;
+        font-weight: 500;
+      }
+
+      /* ---------- LANGUAGE SWITCH ---------- */
+      .langswitch {
+        display: inline-flex;
+        gap: 4px;
+        margin-top: 18px;
+        background: rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        padding: 4px;
+        border-radius: 999px;
+      }
+      .langbtn {
+        font: inherit;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: #eafff3;
+        background: transparent;
+        border: 0;
+        padding: 6px 15px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .langbtn.active {
+        background: #fff;
+        color: var(--green-ink);
+      }
+      .langbtn:hover:not(.active) {
+        background: rgba(255, 255, 255, 0.14);
+      }
+
+      /* ---------- LAYOUT ---------- */
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 0 22px 8px;
+      }
+      .card {
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 12px 26px 30px;
+        box-shadow: 0 10px 30px -18px rgba(14, 120, 70, 0.35);
+        margin-top: -40px;
+      }
+      .intro {
+        color: var(--ink-2);
+        margin: 22px 2px 6px;
+      }
+      p {
+        margin: 0.5rem 0;
+      }
+
+      /* ---------- PROJECT LIST ---------- */
+      .proj {
+        background: var(--mint-card);
+        border: 1px solid var(--mint-border);
+        border-radius: 14px;
+        padding: 14px 18px;
+        margin: 14px 0;
+      }
+      .proj__head {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .proj__name {
+        font-weight: 800;
+        font-size: 1.02rem;
+        color: var(--ink);
+      }
+      .proj__lic {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--green-ink);
+        background: #fff;
+        border: 1px solid var(--mint-border);
+        padding: 2px 9px;
+        border-radius: 999px;
+      }
+      .proj__desc {
+        color: var(--ink-2);
+        margin: 0.35rem 0 0.2rem;
+      }
+      .proj__link {
+        font-size: 0.85rem;
+        word-break: break-all;
+      }
+      .fineprint {
+        color: var(--ink-3);
+        font-size: 0.85rem;
+        margin: 16px 0 0;
+      }
+
+      /* ---------- FOOTER ---------- */
+      footer {
+        max-width: 720px;
+        margin: 8px auto 0;
+        padding: 28px 22px 46px;
+        text-align: center;
+        color: var(--ink-3);
+      }
+      .footlinks {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      .footlinks .dot {
+        color: var(--mint-border);
+      }
+      .copyright {
+        font-size: 0.82rem;
+        margin: 0;
+      }
+
+      @media (max-width: 480px) {
+        .hero {
+          padding: 38px 18px 68px;
+        }
+        main {
+          padding: 0 16px;
+        }
+        .card {
+          padding: 10px 18px 26px;
+        }
+        footer {
+          padding: 24px 16px 40px;
+        }
+      }
+      .anim {
+        opacity: 0;
+        transform: translateY(14px);
+        animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+      }
+      @keyframes rise {
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        * {
+          transition: none !important;
+        }
+        .anim {
+          opacity: 1;
+          transform: none;
+          animation: none;
+        }
+      }
+    </style>
+    <script>
+      (function () {
+        try {
+          var K = "cm-opensource-lang",
+            A = ["zh-Hant", "zh-Hans", "en"],
+            s = localStorage.getItem(K),
+            l;
+          if (A.indexOf(s) >= 0) {
+            l = s;
+          } else {
+            var n = (navigator.language || "").toLowerCase();
+            l =
+              n.indexOf("en") === 0
+                ? "en"
+                : /hant|tw|hk|mo/.test(n)
+                  ? "zh-Hant"
+                  : n.indexOf("zh") === 0
+                    ? "zh-Hans"
+                    : "zh-Hant";
+          }
+          document.documentElement.lang = l;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="hero">
+      <svg
+        class="hero__court"
+        viewBox="0 0 720 260"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <g fill="none" stroke="#fff" stroke-width="2">
+          <rect x="40" y="25" width="640" height="210" rx="2" />
+          <line x1="360" y1="25" x2="360" y2="235" />
+          <line x1="40" y1="51" x2="680" y2="51" />
+          <line x1="40" y1="209" x2="680" y2="209" />
+          <line x1="188" y1="51" x2="188" y2="209" />
+          <line x1="532" y1="51" x2="532" y2="209" />
+          <line x1="188" y1="130" x2="532" y2="130" />
+          <line x1="40" y1="130" x2="54" y2="130" />
+          <line x1="666" y1="130" x2="680" y2="130" />
+        </g>
+      </svg>
+      <div class="hero__inner anim">
+        <div class="brandline">
+          <svg class="ball" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" fill="#dff35f" />
+            <path
+              d="M6 14c9 5 9 15 0 20M42 14c-9 5-9 15 0 20"
+              fill="none"
+              stroke="#fff"
+              stroke-width="2.6"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span class="wordmark">CourtMatch</span>
+          <span class="chip swap-ib" data-lang="zh-Hant">開源</span
+          ><span class="chip swap-ib" data-lang="zh-Hans">开源</span
+          ><span class="chip swap-ib" data-lang="en">Open Source</span>
+        </div>
+        <h1 class="h-title">
+          <span class="swap-i" data-lang="zh-Hant">開源致謝</span>
+          <span class="swap-i" data-lang="zh-Hans">开源致谢</span>
+          <span class="swap-i" data-lang="en">Open Source Credits</span>
+        </h1>
+        <p class="updated">
+          <span class="swap-i" data-lang="zh-Hant"
+            >最後更新 2026 年 8 月 24 日</span
+          >
+          <span class="swap-i" data-lang="zh-Hans"
+            >最后更新 2026 年 8 月 24 日</span
+          >
+          <span class="swap-i" data-lang="en"
+            >Last updated August 24, 2026</span
+          >
+        </p>
+        <div class="langswitch" role="group" aria-label="Language / 語言">
+          <button
+            class="langbtn"
+            type="button"
+            data-set-lang="zh-Hant"
+            aria-pressed="false"
+          >
+            繁體
+          </button>
+          <button
+            class="langbtn"
+            type="button"
+            data-set-lang="zh-Hans"
+            aria-pressed="false"
+          >
+            简体
+          </button>
+          <button
+            class="langbtn"
+            type="button"
+            data-set-lang="en"
+            aria-pressed="false"
+          >
+            English
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="card anim">
+        <div class="swap" data-lang="zh-Hant">
+          <p class="intro">
+            CourtMatch 的「AI
+            視覺分析」功能基於以下開源項目構建。我們衷心感謝這些項目的作者與貢獻者，是他們的開源工作讓這項功能成為可能。
+          </p>
+          <div class="proj">
+            <div class="proj__head">
+              <span class="proj__name">Good-Tennis</span
+              ><span class="proj__lic">Apache License 2.0</span>
+            </div>
+            <p class="proj__desc">
+              「AI 視覺分析」引擎的基礎項目，本功能由其發展而來。
+            </p>
+            <p class="proj__link">
+              <a href="https://github.com/yo-WASSUP/Good-Tennis" rel="noopener"
+                >github.com/yo-WASSUP/Good-Tennis</a
+              >
+            </p>
+          </div>
+          <div class="proj">
+            <div class="proj__head">
+              <span class="proj__name">Ultralytics YOLO</span
+              ><span class="proj__lic">AGPL-3.0</span>
+            </div>
+            <p class="proj__desc">球員與網球目標檢測算法及工具鏈。</p>
+            <p class="proj__link">
+              <a
+                href="https://github.com/ultralytics/ultralytics"
+                rel="noopener"
+                >github.com/ultralytics/ultralytics</a
+              >
+            </p>
+          </div>
+          <div class="proj">
+            <div class="proj__head">
+              <span class="proj__name">OpenMMLab RTMPose / RTMO</span
+              ><span class="proj__lic">Apache License 2.0</span>
+            </div>
+            <p class="proj__desc">姿態估計算法基礎。</p>
+            <p class="proj__link">
+              <a href="https://github.com/open-mmlab/mmpose" rel="noopener"
+                >github.com/open-mmlab/mmpose</a
+              >
+            </p>
+          </div>
+          <div class="proj">
+            <div class="proj__head">
+              <span class="proj__name">rtmlib</span
+              ><span class="proj__lic">Apache License 2.0</span>
+            </div>
+            <p class="proj__desc">輕量姿態估計運行庫。</p>
+            <p class="proj__link">
+              <a href="https://github.com/Tau-J/rtmlib" rel="noopener"
+                >github.com/Tau-J/rtmlib</a
+              >
+            </p>
+          </div>
+          <div class="proj">
+            <div class="proj__head">
+              <span class="proj__name">TrackNet</span>
+            </div>
+            <p class="proj__desc">網球檢測模型參考，並整理公開了網球數據集。</p>
+            <p class="proj__link">
+              <a href="https://github.com/yastrebksv/TrackNet" rel="noopener"
+                >github.com/yastrebksv/TrackNet</a
+              >
+            </p>
+          </div>
+          <div class="proj">
+            <div class="proj__head">
+              <span class="proj__name">WASB-SBDT</span
+              ><span class="proj__lic">MIT License</span>
+            </div>
+            <p class="proj__desc">網球檢測骨幹網絡與預訓練權重。</p>
+            <p class="proj__link">
+              <a href="https://github.com/nttcom/WASB-SBDT" rel="noopener"
+                >github.com/nttcom/WASB-SBDT</a
+              >
+            </p>
+          </div>
+          <p>
+            CourtMatch 的 AI 視覺分析引擎 <strong>RallyVision</strong> 亦以
+            Apache License 2.0 開源，以回饋社群：<br />
+            <a href="https://github.com/EricXue92/RallyVision" rel="noopener"
+              >github.com/EricXue92/RallyVision</a
+            >
+          </p>
+          <p class="fineprint">
+            隨功能使用的第三方模型權重，其許可證以原始來源為準。
+          </p>
+        </div>
+
+        <div class="swap" data-lang="zh-Hans">
+          <p class="intro">
+            CourtMatch 的「AI
+            视觉分析」功能基于以下开源项目构建。我们衷心感谢这些项目的作者与贡献者，是他们的开源工作让这项功能成为可能。
+          </p>
+          <div class="proj">
+            <div class="proj__head">
+              <span class="proj__name">Good-Tennis</span
+              ><span class="proj__lic">Apache License 2.0</span>
+            </div>
+            <p class="proj__desc">
+              「AI 视觉分析」引擎的基础项目，本功能由其发展而来。
+            </p>
+            <p class="proj__link">
+              <a href="https://github.com/yo-WASSUP/Good-Tennis" rel="noopener"
+                >github.com/yo-WASSUP/Good-Tennis</a
+              >
+            </p>
+          </div>
+          <div class="proj">
+            <div class="proj__head">
+              <span class="proj__name">Ultralytics YOLO</span
+              ><span class="proj__lic">AGPL-3.0</span>
+            </div>
+            <p class="proj__desc">球员与网球目标检测算法及工具链。</p>
+            <p class="proj__link">
+              <a
+                href="https://github.com/ultralytics/ultralytics"
+                rel="noopener"
+                >github.com/ultralytics/ultralytics</a
+              >
+            </p>
+          </div>
+          <div class="proj">
+            <div class="proj__head">
+              <span class="proj__name">OpenMMLab RTMPose / RTMO</span
+              ><span class="proj__lic">Apache License 2.0</span>
+            </div>
+            <p class="proj__desc">姿态估计算法基础。</p>
+            <p class="proj__link">
+              <a href="https://github.com/open-mmlab/mmpose" rel="noopener"
+                >github.com/open-mmlab/mmpose</a
+              >
+            </p>
+          </div>
+          <div class="proj">
+            <div class="proj__head">
+              <span class="proj__name">rtmlib</span
+              ><span class="proj__lic">Apache License 2.0</span>
+            </div>
+            <p class="proj__desc">轻量姿态估计运行库。</p>
+            <p class="proj__link">
+              <a href="https://github.com/Tau-J/rtmlib" rel="noopener"
+                >github.com/Tau-J/rtmlib</a
+              >
+            </p>
+          </div>
+          <div class="proj">
+            <div class="proj__head">
+              <span class="proj__name">TrackNet</span>
+            </div>
+            <p class="proj__desc">网球检测模型参考，并整理公开了网球数据集。</p>
+            <p class="proj__link">
+              <a href="https://github.com/yastrebksv/TrackNet" rel="noopener"
+                >github.com/yastrebksv/TrackNet</a
+              >
+            </p>
+          </div>
+          <div class="proj">
+            <div class="proj__head">
+              <span class="proj__name">WASB-SBDT</span
+              ><span class="proj__lic">MIT License</span>
+            </div>
+            <p class="proj__desc">网球检测骨干网络与预训练权重。</p>
+            <p class="proj__link">
+              <a href="https://github.com/nttcom/WASB-SBDT" rel="noopener"
+                >github.com/nttcom/WASB-SBDT</a
+              >
+            </p>
+          </div>
+          <p>
+            CourtMatch 的 AI 视觉分析引擎 <strong>RallyVision</strong> 亦以
+            Apache License 2.0 开源，以回馈社群：<br />
+            <a href="https://github.com/EricXue92/RallyVision" rel="noopener"
+              >github.com/EricXue92/RallyVision</a
+            >
+          </p>
+          <p class="fineprint">
+            随功能使用的第三方模型权重，其许可证以原始来源为准。
+          </p>
+        </div>
+
+        <div class="swap" data-lang="en">
+          <p class="intro">
+            CourtMatch's AI Visual Analysis feature is built on the following
+            open-source projects. We sincerely thank their authors and
+            contributors — their open-source work makes this feature possible.
+          </p>
+          <div class="proj">
+            <div class="proj__head">
+              <span class="proj__name">Good-Tennis</span
+              ><span class="proj__lic">Apache License 2.0</span>
+            </div>
+            <p class="proj__desc">
+              The foundation project of the AI Visual Analysis engine, from
+              which this feature evolved.
+            </p>
+            <p class="proj__link">
+              <a href="https://github.com/yo-WASSUP/Good-Tennis" rel="noopener"
+                >github.com/yo-WASSUP/Good-Tennis</a
+              >
+            </p>
+          </div>
+          <div class="proj">
+            <div class="proj__head">
+              <span class="proj__name">Ultralytics YOLO</span
+              ><span class="proj__lic">AGPL-3.0</span>
+            </div>
+            <p class="proj__desc">
+              Object-detection algorithms and toolchain for player and
+              tennis-ball detection.
+            </p>
+            <p class="proj__link">
+              <a
+                href="https://github.com/ultralytics/ultralytics"
+                rel="noopener"
+                >github.com/ultralytics/ultralytics</a
+              >
+            </p>
+          </div>
+          <div class="proj">
+            <div class="proj__head">
+              <span class="proj__name">OpenMMLab RTMPose / RTMO</span
+              ><span class="proj__lic">Apache License 2.0</span>
+            </div>
+            <p class="proj__desc">
+              Foundation of the pose-estimation algorithms.
+            </p>
+            <p class="proj__link">
+              <a href="https://github.com/open-mmlab/mmpose" rel="noopener"
+                >github.com/open-mmlab/mmpose</a
+              >
+            </p>
+          </div>
+          <div class="proj">
+            <div class="proj__head">
+              <span class="proj__name">rtmlib</span
+              ><span class="proj__lic">Apache License 2.0</span>
+            </div>
+            <p class="proj__desc">
+              Lightweight pose-estimation runtime library.
+            </p>
+            <p class="proj__link">
+              <a href="https://github.com/Tau-J/rtmlib" rel="noopener"
+                >github.com/Tau-J/rtmlib</a
+              >
+            </p>
+          </div>
+          <div class="proj">
+            <div class="proj__head">
+              <span class="proj__name">TrackNet</span>
+            </div>
+            <p class="proj__desc">
+              Reference tennis-ball detection model, which also curated and
+              published a tennis dataset.
+            </p>
+            <p class="proj__link">
+              <a href="https://github.com/yastrebksv/TrackNet" rel="noopener"
+                >github.com/yastrebksv/TrackNet</a
+              >
+            </p>
+          </div>
+          <div class="proj">
+            <div class="proj__head">
+              <span class="proj__name">WASB-SBDT</span
+              ><span class="proj__lic">MIT License</span>
+            </div>
+            <p class="proj__desc">
+              Tennis-ball detection backbone network and pre-trained weights.
+            </p>
+            <p class="proj__link">
+              <a href="https://github.com/nttcom/WASB-SBDT" rel="noopener"
+                >github.com/nttcom/WASB-SBDT</a
+              >
+            </p>
+          </div>
+          <p>
+            CourtMatch's AI visual analysis engine,
+            <strong>RallyVision</strong>, is also open-sourced under the Apache
+            License 2.0 to give back to the community:<br />
+            <a href="https://github.com/EricXue92/RallyVision" rel="noopener"
+              >github.com/EricXue92/RallyVision</a
+            >
+          </p>
+          <p class="fineprint">
+            Third-party model weights used with this feature are licensed
+            according to their original sources.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footlinks">
+        <a href="/support.html">
+          <span class="swap-i" data-lang="zh-Hant">支援中心</span>
+          <span class="swap-i" data-lang="zh-Hans">支持中心</span>
+          <span class="swap-i" data-lang="en">Support Center</span>
+        </a>
+        <span class="dot">·</span>
+        <a href="/privacy/">
+          <span class="swap-i" data-lang="zh-Hant">隱私政策</span>
+          <span class="swap-i" data-lang="zh-Hans">隐私政策</span>
+          <span class="swap-i" data-lang="en">Privacy Policy</span>
+        </a>
+        <span class="dot">·</span>
+        <a href="mailto:support@letstennis.app">
+          <span class="swap-i" data-lang="zh-Hant">聯絡我們</span>
+          <span class="swap-i" data-lang="zh-Hans">联系我们</span>
+          <span class="swap-i" data-lang="en">Contact Us</span>
+        </a>
+      </div>
+      <p class="copyright">© 2026 CourtMatch</p>
+    </footer>
+
+    <script>
+      (function () {
+        var K = "cm-opensource-lang";
+        var T = {
+          "zh-Hant": "CourtMatch 開源致謝",
+          "zh-Hans": "CourtMatch 开源致谢",
+          en: "CourtMatch Open Source Credits",
+        };
+        function apply(l) {
+          document.documentElement.lang = l;
+          try {
+            localStorage.setItem(K, l);
+          } catch (e) {}
+          if (T[l]) document.title = T[l];
+          var b = document.querySelectorAll(".langbtn");
+          for (var i = 0; i < b.length; i++) {
+            var on = b[i].getAttribute("data-set-lang") === l;
+            b[i].classList.toggle("active", on);
+            b[i].setAttribute("aria-pressed", on ? "true" : "false");
+          }
+        }
+        document.addEventListener("click", function (e) {
+          var t =
+            e.target && e.target.closest ? e.target.closest(".langbtn") : null;
+          if (t) apply(t.getAttribute("data-set-lang"));
+        });
+        apply(document.documentElement.lang || "zh-Hant");
+      })();
+    </script>
+  </body>
+</html>
