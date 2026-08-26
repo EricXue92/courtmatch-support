@@ -10,7 +10,7 @@
     <title>CourtMatch — 約一場勢均力敵的網球</title>
     <meta
       name="description"
-      content="CourtMatch 網球約球 App —— 依 NTRP 實力配對球友,發起或加入球局與賽事,記錄比分戰績,月度聯賽與城市積分榜。iOS 已上架。"
+      content="CourtMatch 網球約球 App —— 依 NTRP 實力配對球友,發起或加入球局與賽事,記錄比分戰績,月度聯賽與城市積分榜;AI 視覺分析自動生成球速、落點與跑動戰報。iOS 已上架。"
     />
     <style>
       :root {
@@ -387,6 +387,63 @@
         line-height: 1.7;
       }
 
+      /* ---------- AI 視覺分析 highlight ---------- */
+      .feat--hero {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 22px;
+        align-items: center;
+        background: linear-gradient(150deg, #10231a, #1a3a2c);
+        border-color: #27503f;
+      }
+      .feat--hero h3 {
+        color: #fff;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        flex-wrap: wrap;
+      }
+      .feat--hero p {
+        color: rgba(232, 245, 238, 0.85);
+      }
+      .feat--hero .ic {
+        background: rgba(223, 243, 95, 0.16);
+        border-color: rgba(223, 243, 95, 0.32);
+      }
+      .newchip {
+        font-size: 0.66rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        color: #10231a;
+        background: var(--ball);
+        border-radius: 999px;
+        padding: 2px 9px;
+      }
+      .feat--hero figure {
+        margin: 0;
+      }
+      .feat--hero img {
+        display: block;
+        width: auto;
+        max-width: 100%;
+        max-height: 330px;
+        margin: 0 auto;
+        border-radius: 12px;
+        border: 1px solid #2b5443;
+      }
+      .feat--hero figcaption {
+        font-size: 0.76rem;
+        color: rgba(232, 245, 238, 0.6);
+        text-align: center;
+        margin-top: 8px;
+      }
+      @media (max-width: 560px) {
+        .feat--hero {
+          grid-template-columns: 1fr;
+        }
+      }
+
       /* ---------- 開始三步(真實順序,故用步驟編號) ---------- */
       .steps {
         list-style: none;
@@ -553,17 +610,18 @@
 
             <p class="lead">
               <span class="swap-i" data-lang="zh-Hant"
-                >依 NTRP
-                實力配對球友,發起或加入球局與賽事,記錄比分與戰績——在城市積分榜與月度聯賽中,看見自己的進步。</span
+                >依 NTRP 實力配對球友,發起或加入球局與賽事,記錄比分與戰績,AI
+                視覺分析看清每一拍——在城市積分榜與月度聯賽中,看見自己的進步。</span
               >
               <span class="swap-i" data-lang="zh-Hans"
-                >依 NTRP
-                实力配对球友,发起或加入球局与赛事,记录比分与战绩——在城市积分榜与月度联赛中,看见自己的进步。</span
+                >依 NTRP 实力配对球友,发起或加入球局与赛事,记录比分与战绩,AI
+                视觉分析看清每一拍——在城市积分榜与月度联赛中,看见自己的进步。</span
               >
               <span class="swap-i" data-lang="en"
                 >Find partners at your NTRP level, host or join matches and
-                tournaments, track scores and records — and watch yourself
-                improve on city leaderboards and monthly leagues.</span
+                tournaments, track scores and records, let AI video analysis
+                break down every shot — and watch yourself improve on city
+                leaderboards and monthly leagues.</span
               >
             </p>
 
@@ -697,6 +755,55 @@
       </p>
 
       <div class="features">
+        <div class="feat feat--hero">
+          <div>
+            <div class="ic" aria-hidden="true">🎥</div>
+            <h3>
+              <span class="swap-i" data-lang="zh-Hant">AI 視覺分析</span>
+              <span class="swap-i" data-lang="zh-Hans">AI 视觉分析</span>
+              <span class="swap-i" data-lang="en">AI Video Analysis</span>
+              <span class="newchip">NEW</span>
+            </h3>
+            <p>
+              <span class="swap-i" data-lang="zh-Hant"
+                >手機往底線後一架、上傳比賽影片,AI
+                自動生成整場戰報:球速、界內外落點圖、跑動熱力圖與距離、逐分紀錄,還有軌跡標註的分析影片與自動精華集錦,一鍵分享你的
+                AI 戰報海報。</span
+              >
+              <span class="swap-i" data-lang="zh-Hans"
+                >手机往底线后一架、上传比赛视频,AI
+                自动生成整场战报:球速、界内外落点图、跑动热力图与距离、逐分纪录,还有轨迹标注的分析影片与自动精华集锦,一键分享你的
+                AI 战报海报。</span
+              >
+              <span class="swap-i" data-lang="en"
+                >Set your phone behind the baseline and upload the footage — AI
+                builds a full match report: ball speed, in/out shot placement,
+                movement heatmaps and distance, point-by-point history, plus an
+                annotated replay and auto-cut highlights to share.</span
+              >
+            </p>
+          </div>
+          <figure>
+            <img
+              src="/assets/rv-heatmap.png"
+              width="700"
+              height="1096"
+              loading="lazy"
+              alt="AI 視覺分析生成的跑動熱力圖,含雙方速度與移動距離統計"
+            />
+            <figcaption>
+              <span class="swap-i" data-lang="zh-Hant"
+                >AI 生成的跑動熱力圖與速度統計</span
+              >
+              <span class="swap-i" data-lang="zh-Hans"
+                >AI 生成的跑动热力图与速度统计</span
+              >
+              <span class="swap-i" data-lang="en"
+                >AI-generated movement heatmap with speed stats</span
+              >
+            </figcaption>
+          </figure>
+        </div>
         <div class="feat">
           <div class="ic" aria-hidden="true">🎾</div>
           <h3>
