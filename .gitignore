@@ -1,0 +1,2 @@
+# 安裝包只放伺服器 /opt/lt/sites/courtmatch/download/,不入庫
+download/*.apk
