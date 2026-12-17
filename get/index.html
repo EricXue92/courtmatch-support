@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!-- 通用下載頁:海報二維碼 / 邀請文字 / 約球分享頁都指到這裡(App 內 AppLinks.download、PosterLinks.DOWNLOAD)。
+     路徑不可改:已發出去的海報印著它。iPhone 直接跳 App Store,Android 顯示 APK,其他顯示兩個按鈕。
+     之後上架 Google Play / 國內商店,只改這一頁。 -->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Ccircle cx=%2724%27 cy=%2724%27 r=%2722%27 fill=%27%23dff35f%27/%3E%3Cpath d=%27M6 14c9 5 9 15 0 20M42 14c-9 5-9 15 0 20%27 fill=%27none%27 stroke=%27%2312a06b%27 stroke-width=%272.6%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<title>下載 CourtMatch</title>
+<meta name="description" content="CourtMatch 網球約球 App,iOS 與 Android 均可下載。">
+<meta property="og:title" content="下載 CourtMatch">
+<meta property="og:description" content="連接每一位熱愛網球的人。iOS 與 Android 均可下載。">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 22px;text-align:center;
+       font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","PingFang SC","Helvetica Neue","Microsoft JhengHei",sans-serif;
+       color:#fff;background:linear-gradient(160deg,#33c56e,#0e9a5b);line-height:1.6;-webkit-font-smoothing:antialiased}
+  main{max-width:380px;width:100%}
+  h1{font-size:1.9rem;margin:0 0 4px}
+  .sub{margin:0 0 30px;color:rgba(255,255,255,.9)}
+  .btn{display:flex;align-items:center;justify-content:center;gap:12px;background:#10231a;color:#fff;border-radius:14px;
+       padding:14px 20px;margin:0 0 14px;font-weight:700;font-size:1.05rem;text-decoration:none}
+  .btn svg{width:26px;height:26px;flex:none}
+  .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .note{font-size:.86rem;color:rgba(255,255,255,.88);margin:4px 0 0}
+  .wx{display:none;background:#dff35f;color:#10231a;border-radius:12px;padding:12px 16px;margin:0 0 22px;font-weight:600;font-size:.95rem}
+  .home{display:inline-block;margin-top:26px;color:#fff;font-size:.9rem}
+  [data-lang]{display:none}
+  html[lang="zh-Hant"] [data-lang="zh-Hant"],html[lang="zh-Hans"] [data-lang="zh-Hans"],html[lang="en"] [data-lang="en"]{display:inline}
+  html.android .ios,html.ios .apk{display:none}
+  html.android.wechat .wx{display:block}
+</style>
+<script>
+(function(){
+  var d=document.documentElement,u=navigator.userAgent,n=(navigator.language||'').toLowerCase();
+  d.lang=n.indexOf('en')===0?'en':(/hant|tw|hk|mo/.test(n)?'zh-Hant':(n.indexOf('zh')===0?'zh-Hans':'zh-Hant'));
+  if(/MicroMessenger/i.test(u))d.className+=' wechat';
+  if(/Android/i.test(u)){d.className+=' android';}
+  // iPadOS 的 UA 偽裝成 Mac,用觸控點區分
+  else if(/iPhone|iPad|iPod/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)){
+    d.className+=' ios';
+    location.replace('https://apps.apple.com/app/id6789594862');
+  }
+})();
+</script>
+</head>
+<body>
+<main>
+  <p class="wx"><span data-lang="zh-Hant">微信內無法下載:請點右上角「···」→ 在瀏覽器打開</span><span data-lang="zh-Hans">微信内无法下载:请点右上角「···」→ 在浏览器打开</span><span data-lang="en">WeChat blocks this download. Tap ··· at the top right and open this page in your browser.</span></p>
+  <h1>🎾 CourtMatch</h1>
+  <p class="sub"><span data-lang="zh-Hant">連接每一位熱愛網球的人</span><span data-lang="zh-Hans">连接每一位热爱网球的人</span><span data-lang="en">Find your next tennis match</span></p>
+  <a class="btn ios" href="https://apps.apple.com/app/id6789594862"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.05 12.54c-.03-2.6 2.13-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.79 1.3 10.34.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84 1.57 0 2.01.84 3.39.81 1.4-.02 2.28-1.27 3.14-2.53.99-1.45 1.39-2.85 1.41-2.92-.03-.01-2.7-1.04-2.73-4.13zM14.46 4.9c.72-.87 1.2-2.08 1.07-3.29-1.03.04-2.28.69-3.02 1.56-.66.77-1.24 2-1.09 3.18 1.15.09 2.33-.58 3.04-1.45z"/></svg><span data-lang="zh-Hant">於 App Store 下載</span><span data-lang="zh-Hans">在 App Store 下载</span><span data-lang="en">Download on the App Store</span></a>
+  <div class="apk">
+    <a class="btn" href="/download/CourtMatch.apk" download><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4483-.9993.9993-.9993c.5511 0 .9993.4483.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4483.9993.9993 0 .5511-.4483.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396"/></svg><span data-lang="zh-Hant">下載 Android 版</span><span data-lang="zh-Hans">下载 Android 版</span><span data-lang="en">Download for Android</span></a>
+    <p class="note"><span data-lang="zh-Hant">首次安裝需允許「安裝未知應用」。</span><span data-lang="zh-Hans">首次安装需允许「安装未知应用」。</span><span data-lang="en">Allow installs from unknown sources when prompted.</span></p>
+  </div>
+  <a class="home" href="/"><span data-lang="zh-Hant">了解 CourtMatch</span><span data-lang="zh-Hans">了解 CourtMatch</span><span data-lang="en">About CourtMatch</span></a>
+</main>
+</body>
+</html>
