@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.letstennis.android",
+      "sha256_cert_fingerprints": [
+        "4D:B4:42:4D:90:A8:84:92:42:6C:E7:64:D8:77:6F:DC:40:A8:7E:A7:5F:4C:E2:E5:26:27:ED:1E:87:74:15:4B"
+      ]
+    }
+  }
+]
