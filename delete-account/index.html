@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- Google Play 要求的刪號網頁:不裝 App 也能申請。內容依後端 backend/app/account/purge.py 的實際行為,改了要同步。 -->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Ccircle cx=%2724%27 cy=%2724%27 r=%2722%27 fill=%27%23dff35f%27/%3E%3Cpath d=%27M6 14c9 5 9 15 0 20M42 14c-9 5-9 15 0 20%27 fill=%27none%27 stroke=%27%2312a06b%27 stroke-width=%272.6%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<title>CourtMatch 刪除帳號 · Delete Account</title>
+<meta name="description" content="如何刪除 CourtMatch 帳號與相關資料,以及會刪除和保留哪些資料。">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","PingFang SC","Helvetica Neue","Microsoft JhengHei",sans-serif;
+       color:#1b2620;background:#f3f8f5;line-height:1.75;-webkit-font-smoothing:antialiased}
+  header{background:linear-gradient(160deg,#33c56e,#0e9a5b);color:#fff;padding:40px 22px 34px}
+  header div,main{max-width:680px;margin:0 auto}
+  h1{font-size:1.7rem;margin:0 0 4px;line-height:1.3} header p{margin:0;opacity:.92}
+  main{padding:10px 22px 50px}
+  h2{font-size:1.12rem;margin:30px 0 6px;color:#0b7d4f} p,ul{margin:.4rem 0} ul{padding-left:1.25rem} li{margin:.25rem 0}
+  a{color:#0b7d4f;font-weight:600}
+  .btn{display:inline-block;background:#0e9a5b;color:#fff;text-decoration:none;border-radius:12px;padding:12px 22px;margin:8px 0 4px}
+  .lang{margin-top:18px;display:flex;gap:8px}
+  .lang button{font:inherit;font-size:.88rem;font-weight:700;color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:4px 14px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:#fff;color:#0b7d4f}
+  :focus-visible{outline:3px solid #0e9a5b;outline-offset:3px}
+  [data-lang]{display:none}
+  html[lang="zh-Hant"] [data-lang="zh-Hant"],html[lang="zh-Hans"] [data-lang="zh-Hans"],html[lang="en"] [data-lang="en"]{display:inline}
+</style>
+</head>
+<body>
+<header><div>
+  <h1><span data-lang="zh-Hant">刪除 CourtMatch 帳號</span><span data-lang="zh-Hans">删除 CourtMatch 账号</span><span data-lang="en">Delete your CourtMatch account</span></h1>
+  <p><span data-lang="zh-Hant">刪除後無法復原。</span><span data-lang="zh-Hans">删除后无法恢复。</span><span data-lang="en">Deletion cannot be undone.</span></p>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-set="zh-Hant">繁體</button><button type="button" data-set="zh-Hans">简体</button><button type="button" data-set="en">English</button>
+  </div>
+</div></header>
+<main>
+  <h2><span data-lang="zh-Hant">方法一:在 App 內刪除</span><span data-lang="zh-Hans">方法一:在 App 内删除</span><span data-lang="en">Option 1: Delete in the app</span></h2>
+  <p><span data-lang="zh-Hant">開啟 CourtMatch,進入「設定 → 刪除帳號」。帳號會立即停用並開始刪除。</span><span data-lang="zh-Hans">打开 CourtMatch,进入「设置 → 删除账号」。账号会立即停用并开始删除。</span><span data-lang="en">Open CourtMatch and go to Settings → Delete Account. Your account is deactivated right away and deletion begins.</span></p>
+
+  <h2><span data-lang="zh-Hant">方法二:不安裝 App,用電郵申請</span><span data-lang="zh-Hans">方法二:不安装 App,用邮件申请</span><span data-lang="en">Option 2: Request by email, without the app</span></h2>
+  <p><span data-lang="zh-Hant">請寄電郵至 support@letstennis.app,寫明註冊時使用的電郵或手機號碼,以及顯示名稱。以電郵註冊的用戶,請用該電郵寄出。我們核實身分後,會在 30 日內完成刪除並回覆你。</span><span data-lang="zh-Hans">请发邮件至 support@letstennis.app,写明注册时使用的邮箱或手机号码,以及显示名称。用邮箱注册的用户,请用该邮箱发出。我们核实身份后,会在 30 天内完成删除并回复你。</span><span data-lang="en">Email support@letstennis.app with the email address or phone number you registered with, and your display name. If you registered by email, please write from that address. After verifying your identity, we will complete the deletion within 30 days and reply to you.</span></p>
+  <a class="btn" href="mailto:support@letstennis.app?subject=CourtMatch%20account%20deletion%20request&body=Please%20delete%20my%20CourtMatch%20account.%0ARegistered%20email%20or%20phone%20number%3A%20%0ADisplay%20name%3A%20"><span data-lang="zh-Hant">用電郵申請刪除</span><span data-lang="zh-Hans">用邮件申请删除</span><span data-lang="en">Request deletion by email</span></a>
+
+  <h2><span data-lang="zh-Hant">會刪除的資料</span><span data-lang="zh-Hans">会删除的资料</span><span data-lang="en">What is deleted</span></h2>
+  <ul>
+    <li><span data-lang="zh-Hant">顯示名稱、頭像、簡介、出生日期、電郵、手機號碼及監護人聯絡方式</span><span data-lang="zh-Hans">显示名称、头像、简介、出生日期、邮箱、手机号码及监护人联系方式</span><span data-lang="en">Display name, profile photo, bio, date of birth, email, phone number, and guardian contact</span></li>
+    <li><span data-lang="zh-Hant">你發布的動態、圖片和影片,以及你的評論與讚</span><span data-lang="zh-Hans">你发布的动态、图片和视频,以及你的评论与点赞</span><span data-lang="en">Your moments, photos, and videos, and your comments and likes</span></li>
+    <li><span data-lang="zh-Hant">AI 視覺分析的影片與報告</span><span data-lang="zh-Hans">AI 视觉分析的视频与报告</span><span data-lang="en">AI video analysis videos and reports</span></li>
+    <li><span data-lang="zh-Hant">你在聊天中傳送的圖片</span><span data-lang="zh-Hans">你在聊天中发送的图片</span><span data-lang="en">Images you sent in chats</span></li>
+    <li><span data-lang="zh-Hant">教練認證資料與證件檔案</span><span data-lang="zh-Hans">教练认证资料与证件文件</span><span data-lang="en">Coach certification details and documents</span></li>
+    <li><span data-lang="zh-Hant">關注、封鎖名單與登入裝置</span><span data-lang="zh-Hans">关注、拉黑名单与登录设备</span><span data-lang="en">Follows, block list, and signed-in devices</span></li>
+  </ul>
+  <p><span data-lang="zh-Hant">未開始的約球會自動取消或退出。檔案會在刪除後 24 小時左右清理完畢;資料庫備份最多保留 14 天,之後自動覆寫。</span><span data-lang="zh-Hans">未开始的约球会自动取消或退出。文件会在删除后 24 小时左右清理完毕;数据库备份最多保留 14 天,之后自动覆盖。</span><span data-lang="en">Upcoming matches are cancelled or left automatically. Files are cleared about 24 hours after deletion. Database backups are kept for up to 14 days and then overwritten.</span></p>
+
+  <h2><span data-lang="zh-Hant">會保留的資料</span><span data-lang="zh-Hans">会保留的资料</span><span data-lang="en">What is kept</span></h2>
+  <ul>
+    <li><span data-lang="zh-Hant">聊天文字、約球、比分、賽事紀錄與評價:這些也屬於其他球友,會改以「已註銷用戶」顯示,不再與你的身分關聯</span><span data-lang="zh-Hans">聊天文字、约球、比分、赛事记录与评价:这些也属于其他球友,会改为显示「已註銷用戶」,不再与你的身份关联</span><span data-lang="en">Chat text, matches, scores, tournament records, and reviews. These also belong to other players, so they are shown under a deleted-user name and no longer linked to your identity</span></li>
+    <li><span data-lang="zh-Hant">已去除身分的性別、NTRP 水平與地區</span><span data-lang="zh-Hans">已去除身份的性别、NTRP 水平与地区</span><span data-lang="en">Gender, NTRP level, and region, with your identity removed</span></li>
+    <li><span data-lang="zh-Hant">為保障安全、處理爭議或遵守法律所必需的紀錄,例如登入與刪除帳號的安全日誌、你曾提交的客服訊息</span><span data-lang="zh-Hans">为保障安全、处理争议或遵守法律所必需的记录,例如登录与删除账号的安全日志、你曾提交的客服消息</span><span data-lang="en">Records needed for security, disputes, or legal compliance, such as sign-in and deletion logs and messages you sent to support</span></li>
+  </ul>
+  <p><span data-lang="zh-Hant">詳情請見<a href="/privacy/">隱私政策</a>。</span><span data-lang="zh-Hans">详情请见<a href="/privacy/">隐私政策</a>。</span><span data-lang="en">See our <a href="/privacy/">Privacy Policy</a> for details.</span></p>
+</main>
+<script>
+(function(){
+  var d=document.documentElement,n=(navigator.language||'').toLowerCase(),b=document.querySelectorAll('[data-set]');
+  function set(l){d.lang=l;for(var i=0;i<b.length;i++)b[i].setAttribute('aria-pressed',b[i].getAttribute('data-set')===l);}
+  for(var i=0;i<b.length;i++)b[i].onclick=function(){set(this.getAttribute('data-set'));};
+  set(n.indexOf('en')===0?'en':(/hant|tw|hk|mo/.test(n)?'zh-Hant':(n.indexOf('zh')===0?'zh-Hans':'zh-Hant')));
+})();
+</script>
+</body>
+</html>
